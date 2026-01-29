@@ -1,6 +1,6 @@
 package com.priyansu.user.model.entity;
 
-import com.priyansu.user.model.entity.util.BaseEntity;
+import com.priyansu.user.model.entity.embedded.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 

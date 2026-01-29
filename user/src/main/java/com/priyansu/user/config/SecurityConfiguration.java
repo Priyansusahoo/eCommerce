@@ -23,7 +23,7 @@ public class SecurityConfiguration {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
-                        .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
+                        /*.dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()*/
                         .requestMatchers("/users/register", "/users/login").permitAll()
                         .anyRequest().authenticated()
                 )

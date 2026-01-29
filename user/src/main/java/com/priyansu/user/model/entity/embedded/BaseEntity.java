@@ -1,4 +1,4 @@
-package com.priyansu.user.model.entity.util;
+package com.priyansu.user.model.entity.embedded;
 
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
