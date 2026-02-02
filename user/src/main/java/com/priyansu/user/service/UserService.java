@@ -7,13 +7,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.concurrent.CompletableFuture;
 
-@Service
 public interface UserService {
 
-    default CompletableFuture<UserResponse> register(RegisterRequest request){return CompletableFuture.completedFuture(new UserResponse());}
+    UserResponse register(RegisterRequest request);
 
-    default CompletableFuture<String> login(LoginRequest request) { return CompletableFuture.completedFuture(null);}
+    String login(LoginRequest request);
 
-    default UserResponse getUserProfile(Long userId) {return new UserResponse();}
-
+    UserResponse getUserProfile(String userId);
 }

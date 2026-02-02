@@ -10,7 +10,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
@@ -26,24 +28,26 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public CompletableFuture<ResponseEntity<UserResponse>> register(@Valid @RequestBody RegisterRequest request) {
-        return userService.register(request)
-                .thenApply(ResponseEntity::ok);
+    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
+        UserResponse userResponse = userService.register(request);
+        long id = userResponse.getId();
+
+        URI location = ServletUriComponentsBuilder
+            .fromCurrentRequest()
+            .path("/{id}")
+            .buildAndExpand(id)
+            .toUri();
+
+        return ResponseEntity.created(location).body(userResponse);
     }
 
     @PostMapping("/login")
-    public CompletableFuture<ResponseEntity<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
-        return userService.login(request)
-                .thenApply(token -> ResponseEntity.ok(
-                        AuthResponse.builder()
-                                .token(token)
-                                .type("Bearer")
-                                .build()
-                ));
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        String jwtToken = userService.login(request);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getUserProfile(@PathVariable Long id) {
+    public ResponseEntity<UserResponse> getUserProfile(@PathVariable String id) {
         UserResponse response = userService.getUserProfile(id);
         return ResponseEntity.ok(response);
     }

@@ -29,7 +29,7 @@ spring:
       enabled: true
 jwt:
   secret: 5eae81f98232f18e3e9277cbfada94635c521ab2fb23d50ff57842000d4e63fc #use 256 bytes secret key or higher
-  expiration: 86400000 # seconds
+  expiration: 24h
 
 logging:
   level:

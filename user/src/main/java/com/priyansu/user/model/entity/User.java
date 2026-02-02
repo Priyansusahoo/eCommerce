@@ -1,13 +1,14 @@
 package com.priyansu.user.model.entity;
 
 import com.priyansu.user.model.entity.embedded.BaseEntity;
-import com.priyansu.user.model.enums.Role;
+import com.priyansu.user.model.entity.embedded.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Entity
 @Table(name = "users")
@@ -15,8 +16,8 @@ import java.util.Set;
 public class User extends BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
     @Column(unique = true, nullable = false)
     private String email;
@@ -26,6 +27,8 @@ public class User extends BaseEntity {
 
     private String firstName;
     private String lastName;
+
+    // TODO:: convert to granted authority for spring authorization
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))

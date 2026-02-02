@@ -1,6 +1,6 @@
 package com.priyansu.user.model.dto;
 
-import com.priyansu.user.model.enums.Role;
+import com.priyansu.user.model.entity.embedded.Role;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,7 +10,7 @@ import java.util.Set;
 @Getter @Setter
 public class UserResponse {
 
-    private Long id;
+    private String id;
 
     private String firstName;
 
