@@ -1,11 +1,9 @@
 package com.priyansu.user.exception;
 
-public class UserAlreadyExistsException extends RuntimeException {
-    public UserAlreadyExistsException(String message) {
-        super(message);
-    }
+import org.springframework.http.HttpStatus;
 
-    public UserAlreadyExistsException(String message, Throwable cause) {
-        super(message, cause);
+public class UserAlreadyExistsException extends UserException {
+    public UserAlreadyExistsException(String message) {
+        super(HttpStatus.CONFLICT, message);
     }
 }
